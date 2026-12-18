@@ -107,7 +107,7 @@ hl.bind("ALT + SHIFT + TAB", hl.dsp.exec_cmd("hyprctl dispatch cyclenext prev"))
 hl.bind("SUPER + F", hl.dsp.exec_cmd("hyprctl dispatch fullscreen"))
 hl.bind("SUPER + SPACE", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + D", hl.dsp.workspace.toggle_special("scratch"))
-hl.bind("SUPER + M", hl.dsp.exec_cmd("pkill -RTMIN+1 -x nwg-dock-hyprland"))
+hl.bind("SUPER + M", hl.dsp.exec_cmd("pkill -RTMIN+1 -f '[n]wg-dock-hyprland -r'"))
 
 -- Focus and move windows with the arrow keys.
 hl.bind("SUPER + LEFT", hl.dsp.focus({ direction = "left" }))
