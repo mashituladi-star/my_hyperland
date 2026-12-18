@@ -10,8 +10,6 @@ start_once mako mako
 start_once hypridle hypridle
 start_once nm-applet nm-applet --indicator
 start_once polkit-gnome-authentication-agent-1 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
-start_once nwg-dock-hyprland nwg-dock-hyprland -r -i 42 -p bottom -mb 12 -s "style.css" -c "fuzzel"
-if ! pgrep -x wl-paste >/dev/null 2>&1; then wl-paste --watch cliphist store >/dev/null 2>&1 & fi
 # nwg-dock stores its pinned application list in XDG_CACHE_HOME.
 CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 mkdir -p "$CACHE_HOME"
@@ -25,4 +23,6 @@ nwg-look
 PINS
 fi
 
+start_once nwg-dock-hyprland nwg-dock-hyprland -r -i 42 -p bottom -mb 12 -s "style.css" -c "fuzzel"
+if ! pgrep -x wl-paste >/dev/null 2>&1; then wl-paste --watch cliphist store >/dev/null 2>&1 & fi
 bash "$HOME/.config/hypr/scripts/wallpaper.sh" >/tmp/reaper-wallpaper.log 2>&1 &
