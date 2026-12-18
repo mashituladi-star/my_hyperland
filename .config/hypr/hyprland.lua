@@ -34,6 +34,7 @@ hl.bind(mod .. " + R", hl.dsp.exec_cmd(launcher), { description = "Run / Search"
 hl.bind(mod .. " + D", hl.dsp.exec_cmd("hyprctl dispatch togglespecialworkspace desktop"), { description = "Show desktop workspace" })
 hl.bind(mod .. " + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("firefox"), { description = "Browser" })
+hl.bind(mod .. " + W", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/wallpaper.sh"), { description = "Apply Reaper wallpaper" })
 hl.bind(mod .. " + I", hl.dsp.exec_cmd("systemsettings"), { description = "Settings" })
 hl.bind(mod .. " + Q", hl.dsp.window.close(), { description = "Close window" })
 hl.bind("ALT + TAB", hl.dsp.exec_cmd("hyprctl dispatch cyclenext"), { description = "Switch window" })
