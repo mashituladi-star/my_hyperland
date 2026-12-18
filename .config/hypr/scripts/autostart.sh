@@ -48,7 +48,11 @@ PINS
 fi
 
 if command -v nwg-dock-hyprland >/dev/null 2>&1; then
-  start_once nwg-dock-hyprland nwg-dock-hyprland -r -i 44 -p bottom -mb 12 -s "style.css" -c "fuzzel"
+  # The executable name is longer than Linux's 15-character comm field;
+  # match its full command line instead of using pgrep -x.
+  if ! pgrep -u "$(id -u)" -f '[n]wg-dock-hyprland -r' >/dev/null 2>&1; then
+    nwg-dock-hyprland -r -i 44 -p bottom -a center -l overlay -mb 12 -s "style.css" -c "fuzzel" >/dev/null 2>&1 &
+  fi
 fi
 
 # Clipboard history daemon.
