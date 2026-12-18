@@ -20,7 +20,7 @@ if [[ ! "$answer" =~ ^[Nn]$ ]]; then
     networkmanager network-manager-applet ttf-jetbrains-mono-nerd noto-fonts \
     noto-fonts-emoji ttf-font-awesome qt5-wayland qt6-wayland orchis-theme \
     tela-circle-icon-theme-red vimix-cursors nwg-dock-hyprland nwg-look \
-    gtk-engine-murrine gnome-themes-extra
+    
 fi
 
 mkdir -p "$CONFIG_HOME" "$BACKUP"
