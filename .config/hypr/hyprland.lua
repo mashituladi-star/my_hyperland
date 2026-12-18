@@ -86,7 +86,7 @@ for i = 1, 5 do
 end
 
 -- Windows-inspired shortcuts.
-hl.bind("SUPER + RETURN", hl.dsp.exec_cmd(terminal))
+hl.bind("SUPER + Return", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + R", hl.dsp.exec_cmd(launcher))
 hl.bind("SUPER + I", hl.dsp.exec_cmd("nwg-look"))
@@ -95,17 +95,17 @@ hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + W", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/wallpaper.sh"))
 hl.bind("SUPER + V", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/clipboard-history.sh"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/screenshot.sh selection"))
-hl.bind("PRINT", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/screenshot.sh full"))
+hl.bind("Print", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/screenshot.sh full"))
 hl.bind("SUPER + X", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/power-menu.sh"))
-hl.bind("SUPER + SHIFT + ESC", hl.dsp.exec_cmd("kitty -e btop"))
+hl.bind("SUPER + SHIFT + Escape", hl.dsp.exec_cmd("kitty -e btop"))
 
 -- Window controls.
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("ALT + F4", hl.dsp.window.close())
-hl.bind("ALT + TAB", hl.dsp.window.cycle_next())
-hl.bind("ALT + SHIFT + TAB", hl.dsp.exec_cmd("hyprctl dispatch cyclenext prev"))
+hl.bind("ALT + Tab", hl.dsp.window.cycle_next())
+hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("hyprctl dispatch cyclenext prev"))
 hl.bind("SUPER + F", hl.dsp.exec_cmd("hyprctl dispatch fullscreen"))
-hl.bind("SUPER + SPACE", hl.dsp.window.float({ action = "toggle" }))
+hl.bind("SUPER + Space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + D", hl.dsp.workspace.toggle_special("scratch"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd("pkill -RTMIN+1 -f '[n]wg-dock-hyprland -r'"))
 
@@ -122,8 +122,8 @@ hl.bind("SUPER + SHIFT + DOWN", hl.dsp.window.move({ direction = "down" }))
 -- Switch to workspaces 1–10; move the active window with Super+Shift.
 for i = 1, 10 do
   local key = i % 10
-  hl.bind("SUPER + " .. tostring(key), hl.dsp.focus({ workspace = i }))
-  hl.bind("SUPER + SHIFT + " .. tostring(key), hl.dsp.window.move({ workspace = i }))
+  hl.bind("SUPER + " .. tostring(key), hl.dsp.focus({ workspace = tostring(i) }))
+  hl.bind("SUPER + SHIFT + " .. tostring(key), hl.dsp.window.move({ workspace = tostring(i) }))
 end
 
 -- Mouse move/resize, like a conventional desktop window manager.
