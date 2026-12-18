@@ -15,5 +15,11 @@ for item in hypr waybar fuzzel kitty mako hyprlock hypridle; do
 done
 cp -a "$ROOT/.config/." "$CONFIG_HOME/"
 chmod +x "$CONFIG_HOME/hypr/scripts/"*.sh 2>/dev/null || true
+mkdir -p "$HOME/.local/share/backgrounds"
+if command -v curl >/dev/null; then
+  curl -fL --retry 3 -A "Mozilla/5.0" -e "https://akspic.ru/" \\
+    "https://img2.akspic.ru/attachments/crops/7/8/9/9/7/179987/179987-cherep-krasnyj-smert-kosa-kosoj-3840x2160.jpg" \\
+    -o "$HOME/.local/share/backgrounds/reaper-3840x2160.jpg" || echo "Wallpaper download failed; press Super+W later to retry."
+fi
 echo "Installed. Previous configs: $BACKUP"
 echo "Log out and select Hyprland, or start with: start-hyprland"
