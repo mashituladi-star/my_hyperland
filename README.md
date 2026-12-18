@@ -9,7 +9,7 @@ A modern, restrained Hyprland desktop for Arch Linux. The design is tuned around
 - Centered bottom dock with Firefox, Thunar, Kitty, Pavucontrol and nwg-look.
 - Matching Fuzzel launcher, Kitty terminal, Mako notifications and Hyprlock screen.
 - Tela Circle red-dark application icons and Vimix cursors.
-- GTK base theme: Orchis Dark Compact. GTK's packaged Arch build does not ship a red-named Orchis variant; the custom crimson accents are applied in Waybar, Fuzzel, Kitty, Mako, Hyprland borders and the dock.
+- GTK base theme: Orchis Dark Compact. The crimson accents are applied in Waybar, Fuzzel, Kitty, Mako, Hyprland borders and the dock.
 
 ## Palette
 
@@ -31,24 +31,31 @@ A modern, restrained Hyprland desktop for Arch Linux. The design is tuned around
 - Fuzzel: application launcher and power/clipboard menus.
 - Tela Circle red-dark icons, Orchis Dark Compact GTK theme and Vimix cursors.
 - Kitty, Mako, Hyprlock and Hypridle.
-- Wallpaper script downloads the original 3840×2160 Akspic image on the first session.
 
 ## Install
 
-Clone the repository, inspect the installer, then run:
+The base `install_arch` repository installs Arch Linux to a TTY and does not install a display manager. After the first boot, connect to the internet and clone this private repository using your authenticated GitHub access (SSH or GitHub CLI). For example:
 
 ```bash
-git clone https://github.com/mashituladi-star/my_hyperland.git
+gh auth login --git-protocol ssh
+gh repo clone mashituladi-star/my_hyperland
 cd my_hyperland
+less install.sh
 chmod +x install.sh
 ./install.sh
 ```
 
-The installer targets Arch Linux, asks before installing packages, and backs up replaced configuration folders to `~/.config/reaper-backups/<timestamp>/`. It does not enable or replace NetworkManager, a display manager, or other system services.
+The installer installs the desktop packages, then backs up replaced configuration folders to `~/.config/reaper-backups/<timestamp>/` before copying the REAPER configs. If you answer no to package installation, it exits without changing configuration files.
 
-After installation, log out and select **Hyprland** in the login manager. The session starts Waybar, Mako, Hypridle, the network tray applet (when available), clipboard history, nwg-dock-hyprland and the wallpaper script.
+It deliberately does not install or alter NetworkManager, network-manager-applet, a display manager, or system services. Your existing NetworkManager setup from the base Arch install remains untouched.
 
-### Wallpaper
+After installation, start the session from the TTY:
+
+```bash
+start-hyprland
+```
+
+## Wallpaper
 
 The wallpaper script fetches the original Akspic file into:
 
@@ -89,7 +96,7 @@ Press `Super + W` to retry or reapply it. If the network blocks Akspic but you a
 ## Notes
 
 - This is a configuration repository, not a prebuilt desktop image.
-- Package names are intended for current Arch Linux repositories.
+- The selected package names are available in the Arch Linux repositories at the time of review.
 - The blur is deliberately light for integrated graphics. Reduce or disable it in `hyprland.lua` if you prefer maximum battery life.
 - The original 4K wallpaper is downloaded from Akspic at first session; the repository does not contain a reduced-resolution substitute.
-- Hyprland's Lua API and Waybar options are written for the current 0.57-era setup. They have been checked against upstream documentation, but this exact configuration has not been runtime-tested on the target laptop. Review the files before installing, and keep the generated backup so the previous desktop can be restored.
+- Hyprland's Lua API and Waybar options are written for the 0.57-era setup. This exact configuration has not been runtime-tested on the target laptop. Review the files before installing and keep the generated backup so the previous desktop can be restored.
