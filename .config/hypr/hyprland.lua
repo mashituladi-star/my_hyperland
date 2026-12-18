@@ -1,4 +1,8 @@
 -- REAPER / CRIMSON MINIMAL — Hyprland 0.57+
+-- Set cursor before the compositor initializes.
+hl.env("XCURSOR_THEME", "Vimix-cursors")
+hl.env("XCURSOR_SIZE", "24")
+
 hl.config({
   general = { layout = "dwindle", gaps_in = 6, gaps_out = 12, border_size = 2,
     col = { active_border = 0xffc52b43, inactive_border = 0xff292126 },
