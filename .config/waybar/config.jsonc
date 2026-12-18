@@ -1,27 +1,101 @@
 {
-  "layer": "top", "position": "top", "height": 40, "margin": "7px 10px 0px 10px", "spacing": 8,
-  "modules-left": ["hyprland/workspaces", "hyprland/window"],
-  "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "network", "pulseaudio", "battery", "tray"],
+  "layer": "top",
+  "position": "top",
+  "height": 42,
+  "margin": "8px 12px 0px 12px",
+  "spacing": 10,
+
+  "modules-left": [
+    "hyprland/workspaces",
+    "custom/brand"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "cpu",
+    "memory",
+    "network",
+    "pulseaudio",
+    "battery",
+    "tray",
+    "custom/power"
+  ],
+
   "hyprland/workspaces": {
-    "format": "{name}", "on-click": "activate", "disable-scroll": false,
-    "all-outputs": false, "persistent-workspaces": { "*": 5 }
+    "format": "{name}",
+    "on-click": "activate",
+    "disable-scroll": true,
+    "all-outputs": false
   },
-  "hyprland/window": { "format": "{title}", "max-length": 42, "separate-outputs": true },
-  "clock": { "format": "  {:%H:%M}     {:%d.%m}", "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>" },
-  "cpu": { "format": "󰻠  {usage}%", "tooltip": true },
-  "memory": { "format": "󰍛  {}%", "tooltip": true },
-  "network": { "format-wifi": "󰖩  {signalStrength}%", "format-ethernet": "󰈀  {ipaddr}", "format-disconnected": "󰖪", "tooltip-format": "{ifname}: {ipaddr}" },
+
+  "custom/brand": {
+    "format": "✦ REAPER",
+    "tooltip": false,
+    "on-click": "fuzzel"
+  },
+
+  "clock": {
+    "format": "  {:%H:%M}     {:%d.%m}",
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>"
+  },
+
+  "cpu": {
+    "interval": 2,
+    "format": "󰻠  {usage}%",
+    "tooltip": true
+  },
+
+  "memory": {
+    "interval": 5,
+    "format": "󰍛  {percentage}%",
+    "tooltip": true
+  },
+
+  "network": {
+    "format-wifi": "  {signalStrength}%",
+    "format-ethernet": "󰈀  {ipaddr}",
+    "format-disconnected": "󰖪  offline",
+    "tooltip-format": "{ifname}: {ipaddr}"
+  },
+
   "pulseaudio": {
-    "format": "{icon}  {volume}%", "format-muted": "󰖁  muted",
-    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] }, "on-click": "pavucontrol",
-    "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+    "format": "{icon}  {volume}%",
+    "format-muted": "󰖁  muted",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
     "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
   },
+
   "battery": {
-    "format": "{icon}  {capacity}%", "format-charging": "󰂄  {capacity}%",
-    "format-icons": ["󰂎","󰁺","󰁻","󰁼","󰁽","󰁾","󰁿","󰂀","󰂁","󰂂","󰁹"],
-    "states": { "warning": 25, "critical": 12 }, "tooltip": true
+    "interval": 30,
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-plugged": "󰚥  {capacity}%",
+    "format-icons": [
+      "󰂎", "󰁺", "󰁻", "󰁼", "󰁽",
+      "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"
+    ],
+    "states": {
+      "warning": 25,
+      "critical": 12
+    },
+    "tooltip": true
   },
-  "tray": { "icon-size": 16, "spacing": 9 }
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 9
+  },
+
+  "custom/power": {
+    "format": "",
+    "tooltip": true,
+    "tooltip-format": "Power menu",
+    "on-click": "bash ~/.config/hypr/scripts/power-menu.sh"
+  }
 }

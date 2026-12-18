@@ -1,47 +1,62 @@
-# REAPER — Crimson Minimal Hyprland rice
+# REAPER — Crimson Minimal
 
-A minimal, modern Hyprland desktop for Arch Linux, based on the red reaper / skull 4K wallpaper from Akspic. The visual system uses near-black charcoal, restrained crimson, warm off-white text and subtle translucent surfaces.
+A modern, restrained Hyprland desktop for Arch Linux. The design is tuned around the red-and-black grim-reaper wallpaper: charcoal surfaces, restrained crimson accents, warm off-white text, rounded translucent panels and a centered dock.
 
-## Palette and visual assets
+## Target appearance
 
-- Background: #100D10
-- Surface: #171216
-- Raised surface: #241A20
-- Accent: #C52B43
-- Deep accent: #702033
-- Text: #EEE8E9
-- Icon theme: Tela Circle red-dark
-- GTK theme: Orchis Red Dark Compact
-- Cursor theme: Vimix
-- Fonts: JetBrainsMono Nerd Font and Noto Sans
+- Three separate translucent top-bar capsules: workspaces/brand on the left, clock in the center, system indicators on the right.
+- Five persistent workspaces, with the active one highlighted in crimson.
+- Centered bottom dock with Firefox, Thunar, Kitty, Pavucontrol and nwg-look.
+- Matching Fuzzel launcher, Kitty terminal, Mako notifications and Hyprlock screen.
+- Tela Circle red-dark application icons and Vimix cursors.
+- GTK base theme: Orchis Dark Compact. GTK's packaged Arch build does not ship a red-named Orchis variant; the custom crimson accents are applied in Waybar, Fuzzel, Kitty, Mako, Hyprland borders and the dock.
 
-## Included components
+## Palette
 
-- Hyprland 0.57+ Lua configuration and Windows-inspired keyboard map
-- Waybar top panel
-- nwg-dock-hyprland bottom dock, styled to match
-- Fuzzel launcher
-- Tela Circle red-dark icons, Orchis GTK theme and Vimix cursors
-- Kitty terminal, Mako notifications
-- Hyprlock lock screen and Hypridle
-- Akspic Reaper 3840×2160 wallpaper downloader and autostart
+| Role | Color |
+|---|---|
+| Background | `#100D10` |
+| Main surface | `#171216` |
+| Raised surface | `#241A20` |
+| Crimson accent | `#C52B43` |
+| Deep crimson | `#702033` |
+| Primary text | `#EEE8E9` |
+| Muted text | `#A99BA0` |
+
+## Components
+
+- Hyprland 0.57+ Lua config: rounded windows, crimson gradient border, light blur, persistent workspaces, Windows-inspired keybinds.
+- Waybar: left workspaces and REAPER mark, centered clock/date, right CPU/RAM/network/audio/battery/tray/power.
+- nwg-dock-hyprland: centered bottom dock with matching dark glass CSS.
+- Fuzzel: application launcher and power/clipboard menus.
+- Tela Circle red-dark icons, Orchis Dark Compact GTK theme and Vimix cursors.
+- Kitty, Mako, Hyprlock and Hypridle.
+- Wallpaper script downloads the original 3840×2160 Akspic image on the first session.
 
 ## Install
 
-Review install.sh, then run:
+Clone the repository, inspect the installer, then run:
 
-    chmod +x install.sh
-    ./install.sh
+```bash
+git clone https://github.com/mashituladi-star/my_hyperland.git
+cd my_hyperland
+chmod +x install.sh
+./install.sh
+```
 
-The installer targets Arch Linux, asks before installing packages, and backs up replaced folders to ~/.config/reaper-backups/.
+The installer targets Arch Linux, asks before installing packages, and backs up replaced configuration folders to `~/.config/reaper-backups/<timestamp>/`. It does not enable or replace NetworkManager, a display manager, or other system services.
 
-After installation, log out and choose Hyprland in the display manager. If you installed no display manager, log in on a TTY and start the session with `Hyprland`. Autostart starts Waybar, Mako, Hypridle, the network tray applet, clipboard history, the dock and the wallpaper script.
+After installation, log out and select **Hyprland** in the login manager. The session starts Waybar, Mako, Hypridle, the network tray applet (when available), clipboard history, nwg-dock-hyprland and the wallpaper script.
 
-The wallpaper is fetched on the target computer from Akspic and stored at:
+### Wallpaper
 
-    ~/.local/share/backgrounds/reaper-3840x2160.jpg
+The wallpaper script fetches the original Akspic file into:
 
-If Akspic is unreachable during first login, press Super+W to retry.
+```
+~/.local/share/backgrounds/reaper-3840x2160.jpg
+```
+
+Press `Super + W` to retry or reapply it. If the network blocks Akspic but you already have the original image, copy it to that exact path and press `Super + W`. You can also set `REAPER_WALLPAPER=/absolute/path/to/image` before launching the script.
 
 ## Keybindings
 
@@ -49,32 +64,32 @@ If Akspic is unreachable during first login, press Super+W to retry.
 |---|---|
 | Super + Return | Kitty terminal |
 | Super + E | Thunar file manager |
-| Super + R / Super + S | Fuzzel launcher / search |
-| Super + I | Appearance settings |
+| Super + R | Fuzzel application launcher |
+| Super + I | GTK appearance settings (nwg-look) |
 | Super + B | Firefox |
 | Super + L | Lock screen |
-| Super + W | Retry/apply wallpaper |
+| Super + W | Apply/retry wallpaper |
 | Super + V | Clipboard history |
-| Super + Shift + S | Select-area screenshot |
-| Print | Full screenshot |
+| Super + Shift + S | Select-area screenshot; save and copy PNG |
+| Print | Full screenshot; save and copy PNG |
+| Super + X | Power menu |
+| Super + Shift + Esc | btop task manager |
 | Alt + Tab | Cycle windows |
+| Alt + F4 / Super + Q | Close active window |
 | Super + arrows | Focus in that direction |
-| Super + Shift + arrows | Move window in that direction |
-| Super + F | Fullscreen |
-| Super + Space | Toggle floating |
-| Super + D | Toggle special workspace named desktop |
-| Super + M | Toggle dock |
+| Super + Shift + arrows | Move active window |
 | Super + 1…0 | Switch workspace 1…10 |
 | Super + Shift + 1…0 | Move window to workspace 1…10 |
-| Super + Shift + Esc | btop |
-
-Media and brightness keys are enabled as well.
+| Super + Space | Toggle floating |
+| Super + F | Fullscreen |
+| Super + D | Toggle scratch workspace |
+| Super + M | Toggle dock |
+| Volume / brightness keys | Media and display controls |
 
 ## Notes
 
-- The repository is a configuration and install scaffold, not a prebuilt desktop image.
-- Wallpaper download happens on the target computer. The editing environment could not retrieve the binary image directly, so the script downloads it on first session.
-- Hyprland Lua configuration follows the 0.57 documentation, but has not been runtime-tested on the target laptop. Review the Lua file before relying on it for a critical session.
-- The dock pins Firefox, Thunar, Kitty, Pavucontrol and nwg-look in the XDG cache file `nwg-dock-pinned`. The dock CSS uses nwg-dock-hyprland’s supported `-s` style filename option.
-
-This rice does not install a full desktop environment or display manager.
+- This is a configuration repository, not a prebuilt desktop image.
+- Package names are intended for current Arch Linux repositories.
+- The blur is deliberately light for integrated graphics. Reduce or disable it in `hyprland.lua` if you prefer maximum battery life.
+- The original 4K wallpaper is downloaded from Akspic at first session; the repository does not contain a reduced-resolution substitute.
+- Hyprland's Lua API and Waybar options are written for the current 0.57-era setup. They have been checked against upstream documentation, but this exact configuration has not been runtime-tested on the target laptop. Review the files before installing, and keep the generated backup so the previous desktop can be restored.

@@ -1,11 +1,38 @@
 window {
-  background: rgba(16, 13, 16, 0.93);
-  border: 1px solid rgba(197, 43, 67, 0.42);
-  border-radius: 17px; padding: 5px;
+  background: rgba(16, 13, 16, 0.94);
+  border: 1px solid rgba(197, 43, 67, 0.52);
+  border-radius: 18px;
+  padding: 6px 8px;
 }
-#box { padding: 7px 9px; }
-#active { border-bottom: solid 2px; border-color: #c52b43; }
-button, image { background: transparent; border: none; box-shadow: none; color: #eee8e9; }
-button { padding: 5px; margin: 3px 5px; border-radius: 11px; }
-button:hover { background: rgba(197, 43, 67, 0.20); }
-button:focus { box-shadow: none; outline: none; }
+
+#box {
+  padding: 7px 9px;
+}
+
+#active {
+  border-bottom: solid 2px;
+  border-color: #c52b43;
+}
+
+button,
+image {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #eee8e9;
+}
+
+button {
+  padding: 6px;
+  margin: 3px 5px;
+  border-radius: 12px;
+}
+
+button:hover {
+  background: rgba(197, 43, 67, 0.22);
+}
+
+button:focus {
+  box-shadow: none;
+  outline: none;
+}
