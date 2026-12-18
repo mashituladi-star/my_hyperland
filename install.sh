@@ -19,8 +19,7 @@ if [[ ! "$answer" =~ ^[Nn]$ ]]; then
     pavucontrol playerctl wl-clipboard cliphist grim slurp brightnessctl \
     networkmanager network-manager-applet ttf-jetbrains-mono-nerd noto-fonts \
     noto-fonts-emoji ttf-font-awesome qt5-wayland qt6-wayland orchis-theme \
-    tela-circle-icon-theme-red vimix-cursors nwg-dock-hyprland nwg-look \
-    
+    tela-circle-icon-theme-red vimix-cursors nwg-dock-hyprland nwg-look
 fi
 
 mkdir -p "$CONFIG_HOME" "$BACKUP"
