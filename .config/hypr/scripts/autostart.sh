@@ -21,8 +21,9 @@ start_once hypridle hypridle
 if command -v nm-applet >/dev/null 2>&1; then
   start_once nm-applet nm-applet --indicator
 fi
-if [[ -x /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 ]]; then
-  start_once polkit-gnome-authentication-agent-1 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+if [[ -x /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 ]] \
+   && ! pgrep -u "$(id -u)" -f '[p]olkit-gnome-authentication-agent-1' >/dev/null 2>&1; then
+  /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 >/dev/null 2>&1 &
 fi
 
 # Apply installed cursor and GTK themes.
