@@ -1,15 +1,27 @@
 {
- "layer":"top","position":"top","height":38,"spacing":6,
- "modules-left":["hyprland/workspaces","hyprland/window"],
- "modules-center":["clock"],
- "modules-right":["cpu","memory","network","pulseaudio","battery","tray"],
- "hyprland/workspaces":{"format":"{name}","on-click":"activate"},
- "hyprland/window":{"format":"{title}","max-length":48},
- "clock":{"format":"  {:%a, %d %b  %H:%M}"},
- "cpu":{"format":"  {usage}%"},
- "memory":{"format":"󰘚  {}%"},
- "network":{"format-wifi":"  {signalStrength}%","format-ethernet":"󰈀  {ipaddr}","format-disconnected":"offline"},
- "pulseaudio":{"format":"{icon} {volume}%","format-muted":"muted","on-click":"pavucontrol"},
- "battery":{"format":"{icon} {capacity}%","format-charging":" {capacity}%","format-icons":["","","","",""]},
- "tray":{"icon-size":16,"spacing":8}
+  "layer": "top", "position": "top", "height": 40, "margin": "7px 10px 0px 10px", "spacing": 8,
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["cpu", "memory", "network", "pulseaudio", "battery", "tray"],
+  "hyprland/workspaces": {
+    "format": "{name}", "on-click": "activate", "disable-scroll": false,
+    "all-outputs": false, "persistent-workspaces": { "*": 5 }
+  },
+  "hyprland/window": { "format": "{title}", "max-length": 42, "separate-outputs": true },
+  "clock": { "format": "  {:%H:%M}     {:%d.%m}", "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>" },
+  "cpu": { "format": "󰻠  {usage}%", "tooltip": true },
+  "memory": { "format": "󰍛  {}%", "tooltip": true },
+  "network": { "format-wifi": "󰖩  {signalStrength}%", "format-ethernet": "󰈀  {ipaddr}", "format-disconnected": "󰖪", "tooltip-format": "{ifname}: {ipaddr}" },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%", "format-muted": "󰖁  muted",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] }, "on-click": "pavucontrol",
+    "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+  "battery": {
+    "format": "{icon}  {capacity}%", "format-charging": "󰂄  {capacity}%",
+    "format-icons": ["󰂎","󰁺","󰁻","󰁼","󰁽","󰁾","󰁿","󰂀","󰂁","󰂂","󰁹"],
+    "states": { "warning": 25, "critical": 12 }, "tooltip": true
+  },
+  "tray": { "icon-size": 16, "spacing": 9 }
 }
