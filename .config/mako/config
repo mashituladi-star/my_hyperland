@@ -1,0 +1,11 @@
+font=JetBrainsMono Nerd Font 10
+background-color=#0b1424ee
+text-color=#dce8ff
+border-color=#4f8cff
+border-size=2
+border-radius=12
+padding=12
+margin=10
+default-timeout=5000
+anchor=top-right
+layer=overlay
