@@ -35,7 +35,7 @@ Review install.sh, then run:
 
 The installer targets Arch Linux, asks before installing packages, and backs up replaced folders to ~/.config/reaper-backups/.
 
-After installation, log out and choose Hyprland in the display manager. Autostart starts Waybar, Mako, Hypridle, the network tray applet, clipboard history, the dock and the wallpaper script.
+After installation, log out and choose Hyprland in the display manager. If you installed no display manager, log in on a TTY and start the session with `Hyprland`. Autostart starts Waybar, Mako, Hypridle, the network tray applet, clipboard history, the dock and the wallpaper script.
 
 The wallpaper is fetched on the target computer from Akspic and stored at:
 
