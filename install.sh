@@ -6,7 +6,7 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 BACKUP="$CONFIG_HOME/blue-horizon-backups/$STAMP"
 [[ -d "$ROOT/.config" ]] || { echo "Missing .config directory" >&2; exit 1; }
 command -v pacman >/dev/null || { echo "This installer targets Arch Linux." >&2; exit 1; }
-PACKAGES=(hyprland waybar fuzzel kitty thunar firefox btop libnotify mako hyprlock hypridle swaybg xdg-desktop-portal-hyprland xdg-desktop-portal-gtk polkit-gnome pipewire pipewire-pulse wireplumber pavucontrol playerctl wl-clipboard cliphist grim slurp brightnessctl networkmanager network-manager-applet ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji ttf-font-awesome qt5-wayland qt6-wayland)
+PACKAGES=(curl hyprland waybar fuzzel kitty thunar firefox btop libnotify mako hyprlock hypridle swaybg xdg-desktop-portal-hyprland xdg-desktop-portal-gtk polkit-gnome pipewire pipewire-pulse wireplumber pavucontrol playerctl wl-clipboard cliphist grim slurp brightnessctl networkmanager network-manager-applet ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji ttf-font-awesome qt5-wayland qt6-wayland)
 read -r -p 'Install packages with pacman? [Y/n] ' answer
 if [[ ! "$answer" =~ ^[Nn]$ ]]; then sudo pacman -S --needed "${PACKAGES[@]}"; fi
 mkdir -p "$CONFIG_HOME" "$BACKUP"
