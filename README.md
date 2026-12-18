@@ -75,4 +75,6 @@ Media and brightness keys are enabled as well.
 - The repository is a configuration and install scaffold, not a prebuilt desktop image.
 - Wallpaper download happens on the target computer. The editing environment could not retrieve the binary image directly, so the script downloads it on first session.
 - Hyprland Lua configuration follows the 0.57 documentation, but has not been runtime-tested on the target laptop. Review the Lua file before relying on it for a critical session.
-- This rice does not install a full desktop environment or display manager.
+- The dock pins Firefox, Thunar, Kitty, Pavucontrol and nwg-look in the XDG cache file `nwg-dock-pinned`. The dock CSS uses nwg-dock-hyprland’s supported `-s` style filename option.
+
+This rice does not install a full desktop environment or display manager.
