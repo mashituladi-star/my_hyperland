@@ -37,7 +37,7 @@ sudo pacman -S --needed \
   ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji ttf-font-awesome \
   qt5-wayland qt6-wayland \
   orchis-theme tela-circle-icon-theme-red vimix-cursors \
-  nwg-dock-hyprland nwg-look curl
+  nwg-dock-hyprland nwg-look curl file
 
 mkdir -p "$CONFIG_HOME" "$BACKUP"
 for item in hypr waybar fuzzel kitty mako hyprlock hypridle \
