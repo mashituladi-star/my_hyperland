@@ -8,6 +8,16 @@ start_once() {
 start_once waybar waybar
 start_once mako mako
 start_once hypridle hypridle
+
+# Apply cursor theme to the compositor and GTK settings to the user session.
+hyprctl setcursor Vimix-cursors 24 >/dev/null 2>&1 || true
+if command -v gsettings >/dev/null 2>&1; then
+  gsettings set org.gnome.desktop.interface gtk-theme "Orchis-Red-Dark-Compact" 2>/dev/null || true
+  gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-red-dark" 2>/dev/null || true
+  gsettings set org.gnome.desktop.interface cursor-theme "Vimix-cursors" 2>/dev/null || true
+  gsettings set org.gnome.desktop.interface cursor-size 24 2>/dev/null || true
+  gsettings set org.gnome.desktop.interface color-scheme "prefer-dark" 2>/dev/null || true
+fi
 start_once nm-applet nm-applet --indicator
 start_once polkit-gnome-authentication-agent-1 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 # nwg-dock stores its pinned application list in XDG_CACHE_HOME.
