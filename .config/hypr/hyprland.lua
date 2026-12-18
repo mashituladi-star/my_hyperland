@@ -9,8 +9,8 @@ hl.config({
   input = { kb_layout = "us,ru", kb_options = "grp:alt_shift_toggle", follow_mouse = 1,
     touchpad = { natural_scroll = true, disable_while_typing = true } },
   animations = { enabled = true },
-  misc = { disable_hyprland_logo = true, disable_splash_rendering = true, background_color = 0xff100d10 },
-  render = { vrr = 0 }
+  misc = { disable_hyprland_logo = true, disable_splash_rendering = true, background_color = 0xff100d10, vrr = 0 },
+  render = { vfr = true }
 })
 local terminal, launcher = "kitty", "fuzzel"
 
@@ -28,7 +28,7 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("mkdir -p ~/Pictures/Screenshots &&
 hl.bind("PRINT", hl.dsp.exec_cmd("mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png"), { description = "Screenshot" })
 hl.bind("SUPER + SHIFT + ESC", hl.dsp.exec_cmd("kitty -e btop"), { description = "Task manager" })
 hl.bind("SUPER + Q", hl.dsp.window.close(), { description = "Close window" })
-hl.bind("ALT + TAB", hl.dsp.window.cycle_next(), { description = "Switch window" })
+hl.bind("ALT + TAB", hl.dsp.exec_cmd("hyprctl dispatch cyclenext"), { description = "Switch window" })
 hl.bind("ALT + SHIFT + TAB", hl.dsp.exec_cmd("hyprctl dispatch cyclenext prev"), { description = "Switch window backwards" })
 
 -- Focus and move windows in the direction of the arrow key.
@@ -40,8 +40,8 @@ hl.bind("SUPER + SHIFT + LEFT", hl.dsp.window.move({ direction = "l" }), { descr
 hl.bind("SUPER + SHIFT + RIGHT", hl.dsp.window.move({ direction = "r" }), { description = "Move window right" })
 hl.bind("SUPER + SHIFT + UP", hl.dsp.window.move({ direction = "u" }), { description = "Move window up" })
 hl.bind("SUPER + SHIFT + DOWN", hl.dsp.window.move({ direction = "d" }), { description = "Move window down" })
-hl.bind("SUPER + F", hl.dsp.window.fullscreen(), { description = "Fullscreen" })
-hl.bind("SUPER + SPACE", hl.dsp.window.float(), { description = "Toggle floating" })
+hl.bind("SUPER + F", hl.dsp.window.fullscreen({ action = "toggle" }), { description = "Fullscreen" })
+hl.bind("SUPER + SPACE", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating" })
 hl.bind("SUPER + D", hl.dsp.exec_cmd("hyprctl dispatch togglespecialworkspace desktop"), { description = "Toggle special desktop workspace" })
 hl.bind("SUPER + M", hl.dsp.exec_cmd("pkill -RTMIN+1 -x nwg-dock-hyprland"), { description = "Toggle dock" })
 
